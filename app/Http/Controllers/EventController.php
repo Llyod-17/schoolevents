@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Http\Controllers;
+
 use App\Models\Event;
 use App\Models\Category;
 use Illuminate\Http\Request;
@@ -42,6 +44,11 @@ class EventController extends Controller
     public function show(Event $event)
     {
         return view('events.show', compact('event'));
+    }
+
+    public function publicShow(Event $event)
+    {
+        return view('events.public-show', compact('event'));
     }
 
     public function edit(Event $event)
